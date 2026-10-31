@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bc57277bad6f9546ac70fde10726ff2, type: 3}
+  m_Name: Mod4_Replacement
+  m_EditorClassIdentifier: Assembly-CSharp::LessonDataSO
+  moduleTitle: 'Module 4: Page Replacement (FIFO vs. LRU)'
+  moduleLinkTag: 'Linked to Module: Operating Systems'
+  bloomObjective: 'Objective (Evaluate): Select victim frames using FIFO and Least
+    Recently Used (LRU).'
+  codeLines:
+  - if (noFreeFramesAvailable()) {
+  - int victim = selectLRUVictim(timestamps);
+  - if (victim.dirtyBit == 1) writeToDisk(victim);
+  - loadNewPageIntoFrame(victim, newPage); }
+  steps:
+  - stepTitle: RAM is Full
+    subtitleNarrationText: All 4 RAM frames are full. A new page arrives, triggering
+      a Page Replacement decision
+    voiceoverClip: {fileID: 0}
+    highlightedCodeLineIndex: 0
+    activePageObjectIndex: 0
+    targetStation: 1
+    showFragmentationWarning: 0
+    requiresUserTapChallenge: 0
+    challengePrompt: 
+    expectedChallengeNodeID: 0
+  - stepTitle: LRU Timestamp Check
+    subtitleNarrationText: 'Under LRU (Least Recently Used), we check last-used times:
+      Frame 0 (t=2), Frame 1 (t=14), Frame 2 (t=9), Frame 3 (t=11).Under LRU (Least
+      Recently Used), we check last-used times: Frame 0 (t=2), Frame 1 (t=14), Frame
+      2 (t=9), Frame 3 (t=11).'
+    voiceoverClip: {fileID: 0}
+    highlightedCodeLineIndex: 1
+    activePageObjectIndex: 0
+    targetStation: 2
+    showFragmentationWarning: 0
+    requiresUserTapChallenge: 0
+    challengePrompt: 
+    expectedChallengeNodeID: 0
+  - stepTitle: In-Scene Task
+    subtitleNarrationText: 
+    voiceoverClip: {fileID: 0}
+    highlightedCodeLineIndex: 1
+    activePageObjectIndex: 0
+    targetStation: 1
+    showFragmentationWarning: 0
+    requiresUserTapChallenge: 1
+    challengePrompt: 'Task: Under LRU, which Frame has the oldest timestamp (t=2)
+      and must be evicted? Tap it!'
+    expectedChallengeNodeID: 0
+  - stepTitle: Evict & Swap In
+    subtitleNarrationText: Frame 0 is evicted (written to disk only if its Dirty
+      Bit == 1), and the new page takes Frame 0
+    voiceoverClip: {fileID: 0}
+    highlightedCodeLineIndex: 3
+    activePageObjectIndex: 0
+    targetStation: 3
+    showFragmentationWarning: 0
+    requiresUserTapChallenge: 0
+    challengePrompt: 
+    expectedChallengeNodeID: 0

@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bc57277bad6f9546ac70fde10726ff2, type: 3}
+  m_Name: Mod3_PageFaults
+  m_EditorClassIdentifier: Assembly-CSharp::LessonDataSO
+  moduleTitle: 'Module 3: Page Fault Handling & Swap Space'
+  moduleLinkTag: 'Linked to Module: Operating Systems'
+  bloomObjective: 'Objective (Analyse): Trace the 6-step OS kernel trap when a valid-invalid
+    bit is 0.'
+  codeLines:
+  - if (pageTable[p].validBit == 0)
+  - trapToOSKernel(PAGE_FAULT_INTERRUPT);
+  - dmaCopyFromDiskSwap(p, freeFrame);
+  - pageTable[p].validBit = 1; restartInst();
+  steps:
+  - stepTitle: Invalid Bit Detected
+    subtitleNarrationText: CPU requests Page 3, but the Page Table entry shows Valid
+      Bit = 0 (Page is not in RAM!).
+    voiceoverClip: {fileID: 0}
+    highlightedCodeLineIndex: 0
+    activePageObjectIndex: 3
+    targetStation: 2
+    showFragmentationWarning: 0
+    requiresUserTapChallenge: 0
+    challengePrompt: 
+    expectedChallengeNodeID: 0
+  - stepTitle: Page Fault Trap! Tap Disk
+    subtitleNarrationText: 
+    voiceoverClip: {fileID: 0}
+    highlightedCodeLineIndex: 1
+    activePageObjectIndex: 3
+    targetStation: 2
+    showFragmentationWarning: 0
+    requiresUserTapChallenge: 1
+    challengePrompt: Page Fault Trap! Tap the Secondary Storage (Hard Disk) where
+      missing pages reside!
+    expectedChallengeNodeID: 99
+  - stepTitle: Disk I/O Fetch
+    subtitleNarrationText: OS pauses the process and issues a disk I/O read to locate
+      Page 3 in backing store.
+    voiceoverClip: {fileID: 0}
+    highlightedCodeLineIndex: 2
+    activePageObjectIndex: 3
+    targetStation: 7
+    showFragmentationWarning: 0
+    requiresUserTapChallenge: 0
+    challengePrompt: 
+    expectedChallengeNodeID: 0
+  - stepTitle: Update Table & Restart
+    subtitleNarrationText: Page 3 loads into Frame 2, the Page Table Valid Bit flips
+      to 1, and the CPU instruction restarts!
+    voiceoverClip: {fileID: 0}
+    highlightedCodeLineIndex: 3
+    activePageObjectIndex: 3
+    targetStation: 5
+    showFragmentationWarning: 0
+    requiresUserTapChallenge: 0
+    challengePrompt: 
+    expectedChallengeNodeID: 0

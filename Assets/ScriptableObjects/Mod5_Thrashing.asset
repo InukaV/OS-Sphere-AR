@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bc57277bad6f9546ac70fde10726ff2, type: 3}
+  m_Name: Mod5_Thrashing
+  m_EditorClassIdentifier: Assembly-CSharp::LessonDataSO
+  moduleTitle: 'Module 5: Thrashing & Working-Set Model'
+  moduleLinkTag: 'Linked to Module: Operating Systems'
+  bloomObjective: 'Objective (Evaluate): Diagnose thrashing and apply the Working-Set
+    frame allocation fix.'
+  codeLines:
+  - if (allocatedFrames < workingSetDelta) {
+  - pageFaultRate = EXTREME; // Thrashing!
+  - cpuUtilization = DROPPING;
+  - allocateMoreFramesOrSuspendProcess(); }
+  steps:
+  - stepTitle: Degree of Multiprogramming Too High
+    subtitleNarrationText: Too many processes are running at once; each process has
+      fewer frames than its Working Set requires.
+    voiceoverClip: {fileID: 0}
+    highlightedCodeLineIndex: 0
+    activePageObjectIndex: 3
+    targetStation: 7
+    showFragmentationWarning: 1
+    requiresUserTapChallenge: 0
+    challengePrompt: 
+    expectedChallengeNodeID: 0
+  - stepTitle: Constant Swapping / Thrashing
+    subtitleNarrationText: Processes steal frames from each other and spend 99% of
+      their time waiting on the Hard Disk (Thrashing!).
+    voiceoverClip: {fileID: 0}
+    highlightedCodeLineIndex: 1
+    activePageObjectIndex: 3
+    targetStation: 4
+    showFragmentationWarning: 1
+    requiresUserTapChallenge: 0
+    challengePrompt: 
+    expectedChallengeNodeID: 0
+  - stepTitle: In-Scene Task
+    subtitleNarrationText: 
+    voiceoverClip: {fileID: 0}
+    highlightedCodeLineIndex: 3
+    activePageObjectIndex: 3
+    targetStation: 4
+    showFragmentationWarning: 1
+    requiresUserTapChallenge: 1
+    challengePrompt: 'Task: Allocate an extra Working-Set frame (Tap Frame 2) to
+      satisfy locality and stop thrashing!'
+    expectedChallengeNodeID: 2
+  - stepTitle: Working Set Stabilized
+    subtitleNarrationText: With enough frames to hold its active Working Set, page
+      faults drop and CPU utilization recovers!
+    voiceoverClip: {fileID: 0}
+    highlightedCodeLineIndex: 3
+    activePageObjectIndex: 3
+    targetStation: 5
+    showFragmentationWarning: 0
+    requiresUserTapChallenge: 0
+    challengePrompt: 
+    expectedChallengeNodeID: 0

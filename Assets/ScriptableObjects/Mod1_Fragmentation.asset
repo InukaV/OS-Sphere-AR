@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bc57277bad6f9546ac70fde10726ff2, type: 3}
+  m_Name: Mod1_Fragmentation
+  m_EditorClassIdentifier: Assembly-CSharp::LessonDataSO
+  moduleTitle: 'Module 1: Contiguous Allocation & Fragmentation'
+  moduleLinkTag: 'Linked to Module: Operating Systems'
+  bloomObjective: 'Objective (Analyse): Distinguish internal vs. external memory
+    fragmentation.'
+  codeLines:
+  - int block = findFirstFit(ram, procSize);
+  - if (block != -1) allocate(ram[block], procSize);
+  - int internalFrag = ram[block].size - procSize;
+  - else if (totalFree >= procSize) flagExternalFrag();
+  steps:
+  - stepTitle: First-Fit Allocation
+    subtitleNarrationText: Process P0 requests 3KB. The OS scans RAM from the top
+      and places P0 into Frame 0.
+    voiceoverClip: {fileID: 0}
+    highlightedCodeLineIndex: 0
+    activePageObjectIndex: 0
+    targetStation: 0
+    showFragmentationWarning: 0
+    requiresUserTapChallenge: 0
+    challengePrompt: 
+    expectedChallengeNodeID: 0
+  - stepTitle: Internal Fragmentation
+    subtitleNarrationText: Process P1 only needs 2KB inside a fixed 4KB slot. The
+      leftover 2KB inside Frame 1 is wasted (Internal Fragmentation)!
+    voiceoverClip: {fileID: 0}
+    highlightedCodeLineIndex: 2
+    activePageObjectIndex: 1
+    targetStation: 4
+    showFragmentationWarning: 1
+    requiresUserTapChallenge: 0
+    challengePrompt: 
+    expectedChallengeNodeID: 0
+  - stepTitle: External Fragmentation
+    subtitleNarrationText: Process P2 needs 6KB contiguous space. Even if free gaps
+      add up to 6KB, they are scattered, blocking P2!
+    voiceoverClip: {fileID: 0}
+    highlightedCodeLineIndex: 3
+    activePageObjectIndex: 2
+    targetStation: 1
+    showFragmentationWarning: 1
+    requiresUserTapChallenge: 0
+    challengePrompt: 
+    expectedChallengeNodeID: 0
+  - stepTitle: In-Scene Assessment Task
+    subtitleNarrationText: Test your knowledge by inspecting the memory board.
+    voiceoverClip: {fileID: 0}
+    highlightedCodeLineIndex: 2
+    activePageObjectIndex: 2
+    targetStation: 1
+    showFragmentationWarning: 0
+    requiresUserTapChallenge: 1
+    challengePrompt: 'Task: Tap the RAM Frame suffering from Internal Fragmentation
+      (marked with the warning pyramid)!'
+    expectedChallengeNodeID: 1

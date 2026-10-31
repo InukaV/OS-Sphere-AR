@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bc57277bad6f9546ac70fde10726ff2, type: 3}
+  m_Name: Mod2_Paging
+  m_EditorClassIdentifier: Assembly-CSharp::LessonDataSO
+  moduleTitle: 'Module 2: Paging & Address Translation'
+  moduleLinkTag: 'Linked to Module: Operating Systems'
+  bloomObjective: 'Objective (Apply): Translate logical addresses (p, d) to physical
+    frames (f, d).'
+  codeLines:
+  - int p = logicalAddress / PAGE_SIZE; // Page #
+  - int d = logicalAddress % PAGE_SIZE; // Offset
+  - int f = pageTable[p].frameNumber;   // Lookup
+  - int physicalAddr = (f * PAGE_SIZE) + d;
+  steps:
+  - stepTitle: CPU Splits Logical Address
+    subtitleNarrationText: CPU requests Logical Address 8196 (Page size 4096). MMU
+      splits it into Page p = 2, Offset d = 4.
+    voiceoverClip: {fileID: 0}
+    highlightedCodeLineIndex: 0
+    activePageObjectIndex: 2
+    targetStation: 1
+    showFragmentationWarning: 0
+    requiresUserTapChallenge: 0
+    challengePrompt: 
+    expectedChallengeNodeID: 0
+  - stepTitle: Page Table Lookup
+    subtitleNarrationText: MMU checks index 2 of the Page Table and finds that Page
+      2 maps to Physical Frame f = 3.
+    voiceoverClip: {fileID: 0}
+    highlightedCodeLineIndex: 2
+    activePageObjectIndex: 2
+    targetStation: 2
+    showFragmentationWarning: 0
+    requiresUserTapChallenge: 0
+    challengePrompt: 
+    expectedChallengeNodeID: 0
+  - stepTitle: In-Scene Task
+    subtitleNarrationText: 
+    voiceoverClip: {fileID: 0}
+    highlightedCodeLineIndex: 3
+    activePageObjectIndex: 2
+    targetStation: 2
+    showFragmentationWarning: 0
+    requiresUserTapChallenge: 1
+    challengePrompt: 'Task: Page Table index 2 points to Frame 3. Tap Frame 3 on
+      the 3D board to complete translation!'
+    expectedChallengeNodeID: 3
+  - stepTitle: Physical Access Complete
+    subtitleNarrationText: MMU combines Frame 3 * 4096 + Offset 4 = Physical Address
+      12292. Zero external fragmentation.
+    voiceoverClip: {fileID: 0}
+    highlightedCodeLineIndex: 3
+    activePageObjectIndex: 2
+    targetStation: 6
+    showFragmentationWarning: 0
+    requiresUserTapChallenge: 0
+    challengePrompt: 
+    expectedChallengeNodeID: 0
